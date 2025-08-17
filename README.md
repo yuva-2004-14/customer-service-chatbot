@@ -1,4 +1,4 @@
-# Customer Service Chatbot (Rule-based + Simple NLP)
+# Customer Service Chatbot (Rule-based + NLP)
 
 A from-scratch, production-ready *starter* chatbot for Customer Service that mixes:
 - **Rules** (regex/keyword intent detection & small talk)
@@ -81,7 +81,7 @@ python app.py
 # App will start on http://127.0.0.1:5000
 ```
 
-6) **Run tests (optional)**
+6) **Run tests  **
 ```bash
 python -m pytest -q
 ```

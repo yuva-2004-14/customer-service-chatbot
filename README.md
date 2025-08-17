@@ -13,11 +13,11 @@ A from-scratch, production-ready *starter* chatbot for Customer Service that mix
 
 ## Features
 
-- ⚙️ **Hybrid engine**: Rules first, then TF-IDF FAQ retrieval as fallback.
-- 📚 **Pluggable FAQ KB**: Edit `data/faqs.csv` to update knowledge.
-- 🧪 **Tests**: Run `pytest` or `python -m pytest` to validate core behavior.
-- 🌐 **Web UI**: Flask app with a minimal, clean chat experience.
-- 🧰 **No heavy deps**: Simple scikit-learn, pandas, Flask.
+-  **Hybrid engine**: Rules first, then TF-IDF FAQ retrieval as fallback.
+-  **Pluggable FAQ KB**: Edit `data/faqs.csv` to update knowledge.
+-  **Tests**: Run `pytest` or `python -m pytest` to validate core behavior.
+-  **Web UI**: Flask app with a minimal, clean chat experience.
+-  **No heavy deps**: Simple scikit-learn, pandas, Flask.
 
 ---
 

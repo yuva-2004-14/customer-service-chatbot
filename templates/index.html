@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Service Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Customer Service Chatbot</h1>
+      <p class="subtitle">Rule-based + TF-IDF FAQ</p>
+    </header>
+
+    <main id="chat-area" class="chat-area" aria-live="polite" aria-busy="false">
+      <div class="msg bot">Hi! I'm your virtual assistant. Ask me about orders, returns, shipping, payments, and more.</div>
+    </main>
+
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" placeholder="Type your message..." aria-label="Chat input" required />
+      <button id="send-btn" type="submit">Send</button>
+    </form>
+
+    <footer>
+      <small>Tip: Try “What is your return policy?” or “Track order 12345678”.</small>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const area = document.getElementById('chat-area');
+
+    function appendMessage(text, who='user') {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (who === 'bot' ? 'bot' : 'user');
+      div.textContent = text;
+      area.appendChild(div);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage(text, 'user');
+      input.value = '';
+
+      const thinking = document.createElement('div');
+      thinking.className = 'msg bot';
+      thinking.textContent = '…';
+      area.appendChild(thinking);
+      area.scrollTop = area.scrollHeight;
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        area.removeChild(thinking);
+        if (data.ok) {
+          appendMessage(data.response, 'bot');
+        } else {
+          appendMessage('There was an error. Please try again.', 'bot');
+        }
+      } catch (err) {
+        area.removeChild(thinking);
+        appendMessage('Network error. Please try again.', 'bot');
+      }
+    });
+  </script>
+</body>
+</html>
